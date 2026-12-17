@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Itálica IA | Automatizamos el trabajo repetitivo de tu empresa</title>
-<meta name="description" content="Montamos sistemas que atienden las llamadas y los mensajes que entran, pasan los datos a tu CRM o a tu ERP y llevan los procesos internos que hoy alguien hace a mano. Madrid.">
+<meta name="description" content="Automatizamos las facturas, los cobros, los pedidos, la documentación y la atención al cliente dentro de los programas que ya usa tu empresa. Madrid.">
 <link rel="canonical" href="https://italicaia.com/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Itálica IA">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://italicaia.com/">
 <meta property="og:title" content="Itálica IA | Automatizamos el trabajo repetitivo de tu empresa">
-<meta property="og:description" content="Atendemos lo que entra por teléfono, correo o WhatsApp y llevamos los procesos internos que hoy se hacen a mano.">
+<meta property="og:description" content="Automatizamos las facturas, los cobros, los pedidos, la documentación y la atención al cliente dentro de los programas que ya usa tu empresa. Madrid.">
 <meta property="og:image" content="https://italicaia.com/logo.png">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
@@ -82,11 +82,12 @@
     padding:11px 22px;border-radius:999px;font-size:14px;font-weight:600;
     text-decoration:none;transition:background .18s;
   }
+  .nav a.pill,.nav a.pill:hover{color:var(--arena-alta)}
   .pill:hover{background:var(--acento)}
   @media(max-width:900px){.nav a:not(.pill){display:none}}
 
   /* ---------- hero ---------- */
-  .hero{padding:104px 0 52px;text-align:center}
+  .hero{padding-top:104px;padding-bottom:52px;text-align:center}
   .hero .etq{display:block;margin-bottom:28px}
   h1{
     font-family:var(--display);font-weight:400;
@@ -117,6 +118,105 @@
   .tira .p:last-child{border-right:none}
   .tira .p b{color:var(--espresso);font-weight:600}
   @media(max-width:760px){.tira .p{border-right:none;padding:5px 14px}}
+
+  /* ---------- ya confían en nosotros ---------- */
+  .confian{border-top:1px solid var(--linea-sut);padding:38px 0 46px;text-align:center}
+  .confian-cinta{
+    display:flex;overflow:hidden;margin-top:28px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  }
+  /* cada tanda ocupa al menos el ancho entero: así no se ve el mismo logo dos veces a la vez */
+  .confian-tanda{
+    list-style:none;margin:0;padding:0;flex:0 0 auto;min-width:100%;
+    display:flex;align-items:center;justify-content:space-around;
+    animation:confian-pasa 32s linear infinite;
+  }
+  .confian-tanda li{padding:0 34px}
+  .confian-tanda img{display:block;width:auto}
+  .confian-videla{height:70px}
+  .confian-lifepro{height:42px}
+  .confian-valdan{height:42px}
+  .confian-eras{height:30px}
+  .confian-cinta:hover .confian-tanda{animation-play-state:paused}
+  @keyframes confian-pasa{to{transform:translateX(-100%)}}
+  @media(max-width:720px){
+    .confian-tanda{animation-duration:22s}
+    .confian-tanda li{padding:0 24px}
+  }
+  /* quien tiene desactivadas las animaciones ve los cuatro quietos */
+  @media(prefers-reduced-motion:reduce){
+    .confian-tanda{animation:none;flex:1 1 100%;flex-wrap:wrap;row-gap:22px}
+    .confian-tanda[aria-hidden]{display:none}
+    .confian-cinta{-webkit-mask-image:none;mask-image:none}
+  }
+
+  /* ---------- qué automatizamos ---------- */
+  .casos{padding:88px 0;background:var(--arena-alta);border-top:1px solid var(--linea-sut)}
+  .casos .cab p{max-width:62ch}
+  .casos-rejilla{display:grid;grid-template-columns:minmax(0,322px) minmax(0,1fr);grid-template-rows:repeat(9,auto);column-gap:36px}
+  .caso-tit{grid-column:1;margin:0;font-weight:400;border-bottom:1px solid var(--linea)}
+  .caso-tit:first-child{border-top:1px solid var(--linea)}
+  .caso-btn{
+    width:100%;height:100%;min-height:54px;padding:12px 14px 12px 18px;border:0;border-left:3px solid transparent;background:none;
+    cursor:pointer;text-align:left;font-family:var(--texto);font-size:16.5px;line-height:1.35;color:var(--gris);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .caso-btn::after{content:"→";color:var(--acento);opacity:0}
+  .caso-btn:hover{color:var(--espresso);background:var(--arena)}
+  .caso-btn.caso-on{color:var(--espresso);font-weight:600;background:var(--arena);border-left-color:var(--acento)}
+  .caso-btn.caso-on::after{opacity:1}
+  .caso-btn:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+  /* los nueve paneles comparten celda: la sección mide siempre lo mismo y no salta al cambiar */
+  .caso{
+    grid-column:2;grid-row:1/-1;visibility:hidden;
+    display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);grid-template-rows:1fr auto;
+    border:1px solid var(--linea);border-radius:8px;background:var(--arena);overflow:hidden;
+  }
+  .caso.caso-on{visibility:visible}
+  .caso-hace{padding:28px 28px 24px}
+  .caso-rot{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--acento)}
+  .caso-hace ul{list-style:none;margin:12px 0 0;padding:0}
+  .caso-hace li{padding:13px 0;border-top:1px solid var(--linea);font-size:16px;line-height:1.5}
+  .caso-hace li:first-child{border-top:none}
+  .caso-vista{background:#FBF8F1;border-left:1px solid var(--linea);padding:24px 28px 14px}
+  .caso-cab{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--linea)}
+  .caso-cab b{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.2}
+  .caso-cab span{font-size:13.5px;color:var(--gris);text-align:right}
+  .caso-fila{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--linea-sut)}
+  .caso-fila:last-child{border-bottom:none}
+  .caso-fila b{display:block;font-weight:600;font-size:15.5px;line-height:1.4}
+  .caso-fila div span{display:block;font-size:14px;line-height:1.45;color:var(--gris);margin-top:2px}
+  .caso-fila em{
+    flex:0 0 auto;max-width:150px;font-style:normal;font-size:12.5px;font-weight:600;line-height:1.25;text-align:center;
+    padding:5px 11px;border-radius:99px;border:1px solid;
+  }
+  .caso-ok{color:var(--verde-ok)}
+  .caso-cur{color:var(--acento)}
+  .caso-ate{color:#FBF8F1;background:var(--granate);border-color:var(--granate)!important}
+  .caso-cierre{grid-column:1/-1;margin:0;padding:15px 28px;background:var(--arena-baja);border-top:1px solid var(--linea);font-size:16px;font-weight:600}
+  @media(min-width:1081px){
+    .caso-vista{display:flex;flex-direction:column}.caso-fila{flex:1}
+    .caso-hace{display:flex;flex-direction:column}.caso-hace ul{flex:1;display:flex;flex-direction:column}.caso-hace li{flex:1;display:flex;align-items:center}
+  }
+  .casos-pie{margin:30px 0 0;max-width:78ch;font-size:17px;color:var(--gris)}
+  .casos-pie b{color:var(--espresso);font-weight:600}
+  .casos-pie a{color:var(--acento);font-weight:600}
+  .casos-nota{margin:14px 0 0;font-size:13.5px;color:var(--gris)}
+  @media(max-width:1080px){.caso{grid-template-columns:1fr;grid-template-rows:auto auto auto}.caso-vista{border-left:none;border-top:1px solid var(--linea)}}
+  /* en el móvil es un acordeón: cada ejemplo se abre debajo de su título */
+  @media(max-width:820px){
+    .casos-rejilla{display:block}
+    .caso-btn{padding-right:6px}
+    .caso-btn::after{content:"+";opacity:1;font-size:21px}
+    .caso-btn.caso-on::after{content:"–"}
+    .caso{display:none;margin:0 0 18px;border-radius:0 0 8px 8px;border-top:none}
+    .caso.caso-on{display:block}
+    .caso-hace,.caso-vista{padding:20px 18px 14px}
+    .caso-cierre{padding:14px 18px}
+    .caso-cab{display:block}.caso-cab span{display:block;text-align:left;margin-top:3px}
+    .caso-fila em{max-width:118px}
+  }
 
   /* ---------- la cadena ---------- */
   .cadena{background:var(--espresso);color:var(--arena-alta);padding:76px 0}
@@ -154,230 +254,20 @@
   .despues p{margin:0;font-size:17px;color:var(--gris);line-height:1.7}
   .despues p b{color:var(--espresso);font-weight:600}
 
-  /* ---------- bloques de demostración ---------- */
-  .demo-sec{padding:84px 0;border-top:1px solid var(--linea-sut)}
-  .demo-sec.alt{background:var(--arena-alta)}
-  .num-demo{
-    font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--acento);display:block;margin-bottom:14px;
-  }
-
-  .tarj{
-    border:1px solid var(--linea);border-radius:6px;overflow:hidden;
-    background:var(--arena-alta);
-  }
-  .demo-sec.alt .tarj{background:var(--arena)}
-  .tarj-cab{
-    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-    padding:14px 22px;border-bottom:1px solid var(--linea);
-    font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gris);
-  }
-  .reloj{font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:.06em}
-
-  /* número de teléfono */
-  .telefono{
-    text-align:center;padding:44px 24px;
-    border:1px solid var(--acento);border-radius:6px;background:var(--arena-alta);
-    margin-bottom:34px;
-  }
-  .demo-sec.alt .telefono{background:var(--arena)}
-  .telefono .lab{
-    font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--gris);display:block;margin-bottom:16px;
-  }
-  .telefono a{
-    font-family:var(--display);font-size:clamp(38px,6.2vw,68px);line-height:1;
-    color:var(--espresso);text-decoration:none;letter-spacing:.01em;
-    display:inline-block;transition:color .18s;
-  }
-  .telefono a:hover{color:var(--acento)}
-  .telefono .pie{margin:18px 0 0;font-size:14.5px;color:var(--gris)}
-
-  /* dos columnas de demo */
-  .dos{display:grid;grid-template-columns:1.12fr .88fr}
-  .dos > div + div{border-left:1px solid var(--linea)}
-  @media(max-width:940px){
-    .dos{grid-template-columns:1fr}
-    .dos > div + div{border-left:none;border-top:1px solid var(--linea)}
-  }
-
-  /* conversación */
-  .charla{padding:22px;display:flex;flex-direction:column;gap:14px}
-  .turno{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:baseline}
-  .turno .quien{
-    font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
-    color:var(--gris);padding-top:4px;
-  }
-  .turno.ia .quien{color:var(--acento)}
-  .turno .dice{
-    margin:0;font-size:15.5px;line-height:1.58;padding:11px 14px;
-    background:var(--arena-baja);border-radius:4px 12px 12px 12px;
-  }
-  .turno.ia{margin-left:28px}
-  .turno.ia .quien{color:var(--acento)}
-  .turno.ia .dice{
-    background:rgba(107,97,52,.11);border-radius:12px 4px 12px 12px;
-    border-left:3px solid var(--acento);
-  }
-  @media(max-width:940px){.turno.ia{margin-left:18px}}
-
-  /* mensaje entrante tipo WhatsApp */
-  .msg{padding:22px}
-  .msg-meta{font-size:12px;color:var(--gris);margin-bottom:12px;letter-spacing:.04em}
-  .msg-burbuja{
-    background:var(--arena-baja);border-radius:4px 14px 14px 14px;
-    padding:16px 18px;font-size:16.5px;line-height:1.6;margin:0;
-    border:1px solid var(--linea-sut);
-  }
-  .msg-resp{
-    background:var(--espresso);color:var(--arena-alta);
-    border-radius:14px 4px 14px 14px;padding:14px 18px;font-size:15.5px;
-    line-height:1.6;margin:16px 0 0;
-  }
-  .msg-resp .m{display:block;font-size:11px;color:var(--gris-claro);margin-top:8px;letter-spacing:.08em}
-
-  /* lista de acciones */
-  .acc{padding:22px;display:flex;flex-direction:column}
-  .acc-fila{
-    display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;
-    padding:13px 0;border-bottom:1px solid var(--linea-sut);
-  }
-  .acc-fila:last-child{border-bottom:none}
-  .acc-fila .sis{
-    font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
-    color:var(--gris);display:block;margin-bottom:4px;
-  }
-  .acc-fila p{margin:0;font-size:15.5px;line-height:1.5}
-  .acc-fila.regla{background:var(--arena-baja);border-radius:4px;padding:13px 14px;margin:4px -14px;border-bottom-color:transparent}
-  .chip{
-    font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
-    padding:4px 9px;border-radius:999px;white-space:nowrap;border:1px solid;
-  }
-  .chip.ok{color:var(--verde-ok);border-color:var(--verde-ok)}
-  .chip.lee{color:var(--gris);border-color:var(--linea);background:var(--arena-baja)}
-  .acc-cab{
-    font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--acento);padding-bottom:12px;margin-bottom:4px;
-    border-bottom:1px solid var(--linea);
-  }
-  .chip.tr{color:var(--granate);border-color:var(--granate)}
-  .chip.rg{color:var(--arena-alta);border-color:var(--acento);background:var(--acento)}
-  .chip.rev{color:var(--granate);border-color:var(--granate)}
-
-  .tarj-pie{
-    padding:14px 22px;border-top:1px solid var(--linea);
-    font-size:13.5px;color:var(--gris);background:var(--arena-baja);
-  }
-  .tarj-pie b{color:var(--espresso);font-weight:600}
-
-  /* documento */
-  .doc{padding:22px}
-  .doc-adj{
-    display:flex;align-items:center;gap:12px;padding:12px 14px;
-    border:1px solid var(--linea);border-radius:4px;background:var(--arena-baja);
-    font-size:14.5px;margin-bottom:18px;
-  }
-  .doc-adj .ext{
-    font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--arena-alta);
-    background:var(--granate);padding:4px 7px;border-radius:3px;
-  }
-  .lineas{width:100%;border-collapse:collapse;font-size:14.5px}
-  .lineas th{
-    text-align:left;font-size:10px;font-weight:700;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--gris);padding:0 0 9px;border-bottom:1px solid var(--linea);
-  }
-  .lineas td{padding:10px 0;border-bottom:1px solid var(--linea-sut);vertical-align:middle}
-  .lineas td:last-child,.lineas th:last-child{text-align:right}
-  .lineas .ref{font-variant-numeric:tabular-nums;color:var(--gris);font-size:13.5px}
-  .lineas tr.falla td{background:var(--arena-baja)}
-  .resumen-doc{
-    margin-top:16px;font-size:14.5px;color:var(--gris);
-    border-left:2px solid var(--acento);padding-left:13px;
-  }
-
-  /* aviso por correo */
-  .correo{padding:22px}
-  .correo-cab{border-bottom:1px solid var(--linea-sut);padding-bottom:14px;margin-bottom:6px}
-  .correo-cab .asunto{font-family:var(--display);font-size:23px;margin:0 0 4px}
-  .correo-cab .de{font-size:13px;color:var(--gris)}
-  .pie-correo{
-    margin:16px 0 0;padding-top:12px;border-top:1px solid var(--linea-sut);
-    font-size:13.5px;color:var(--gris);
-  }
-  .pdte{
-    display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
-    padding:15px 0;border-bottom:1px solid var(--linea-sut);
-  }
-  .pdte:last-of-type{border-bottom:none}
-  .pdte b{font-weight:600}
-  .pdte span{display:block;font-size:14px;color:var(--gris);margin-top:3px}
-  .pdte .sem{display:inline-block;margin-top:0}
-  @media(max-width:600px){.pdte{grid-template-columns:1fr}.pdte .sem{justify-self:start}}
-  .grupo{
-    font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
-    color:var(--acento);margin:20px 0 2px;padding-top:14px;border-top:1px solid var(--linea-sut);
-  }
-  .correo-cab + .grupo{margin-top:12px;padding-top:0;border-top:none}
-  .aviso{
-    display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
-    padding:14px 0;border-bottom:1px solid var(--linea-sut);
-  }
-  .aviso:last-child{border-bottom:none}
-  .aviso .n{
-    font-family:var(--display);font-size:30px;line-height:1;
-    font-variant-numeric:tabular-nums;min-width:44px;
-  }
-  .aviso .n.alerta{color:var(--granate)}
-  .aviso p{margin:0;font-size:15.5px;line-height:1.45}
-  .aviso p span{display:block;font-size:13px;color:var(--gris)}
-  .sem{
-    font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
-    padding:4px 9px;border-radius:999px;white-space:nowrap;border:1px solid;
-  }
-  .sem.urg{color:var(--granate);border-color:var(--granate)}
-  .sem.med{color:var(--acento);border-color:var(--acento)}
-  .sem.baja{color:var(--gris);border-color:var(--linea)}
-  @media(max-width:600px){
-    .pie-correo{
-    margin:16px 0 0;padding-top:12px;border-top:1px solid var(--linea-sut);
-    font-size:13.5px;color:var(--gris);
-  }
-  .pdte{
-    display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
-    padding:15px 0;border-bottom:1px solid var(--linea-sut);
-  }
-  .pdte:last-of-type{border-bottom:none}
-  .pdte b{font-weight:600}
-  .pdte span{display:block;font-size:14px;color:var(--gris);margin-top:3px}
-  .pdte .sem{display:inline-block;margin-top:0}
-  @media(max-width:600px){.pdte{grid-template-columns:1fr}.pdte .sem{justify-self:start}}
-  .grupo{
-    font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
-    color:var(--acento);margin:20px 0 2px;padding-top:14px;border-top:1px solid var(--linea-sut);
-  }
-  .correo-cab + .grupo{margin-top:12px;padding-top:0;border-top:none}
-  .aviso{grid-template-columns:auto 1fr}
-    .sem{grid-column:2}
-  }
-
   /* ---------- por qué importa ---------- */
   .porque{padding:88px 0;background:var(--arena-baja);border-top:1px solid var(--linea)}
-  .escenas{display:grid;grid-template-columns:repeat(3,1fr);margin-top:52px}
-  .escena{padding:0 34px;border-left:1px solid var(--linea)}
-  .escena:first-child{padding-left:0;border-left:none}
-  .escena:last-child{padding-right:0}
-  .escena h3{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 13px;line-height:1.26}
-  .escena p{margin:0;color:var(--gris);font-size:15.5px;line-height:1.7}
-  @media(max-width:880px){
-    .escenas{grid-template-columns:1fr;gap:36px}
-    .escena,.escena:first-child{padding:0 0 0 24px;border-left:1px solid var(--linea)}
-  }
-  .cuenta{margin-top:56px;padding-top:32px;border-top:1px solid var(--linea);max-width:64ch}
-  .cuenta p{margin:0;font-family:var(--display);font-size:clamp(20px,2.5vw,28px);line-height:1.45}
-  .cuenta p i{color:var(--acento)}
+  .porque-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:0 84px;align-items:start}
+  .porque-izq h2{margin:20px 0 24px}
+  .porque-izq p{margin:0 0 18px;color:var(--gris);font-size:17px;line-height:1.7}
+  .porque-izq .btn{display:inline-block;margin-top:16px}
+  .ventajas{border-top:1px solid var(--linea)}
+  .ventaja{padding:26px 0;border-bottom:1px solid var(--linea)}
+  .ventaja h3{font-family:var(--display);font-weight:400;font-size:26px;margin:0 0 9px;line-height:1.2}
+  .ventaja p{margin:0;color:var(--gris);font-size:16.5px;line-height:1.65}
+  @media(max-width:880px){.porque-dos{grid-template-columns:1fr;gap:44px 0}}
 
   /* ---------- cómo empezamos ---------- */
-  .como{padding:88px 0}
+  .como{padding-top:88px;padding-bottom:88px}
   .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--linea);margin-top:12px}
   .paso{padding:30px 32px 8px;border-right:1px solid var(--linea)}
   .paso:last-child{border-right:none}
@@ -480,8 +370,8 @@
   <div class="env barra-int">
     <div class="marca">Itálica <i>IA</i></div>
     <nav class="nav">
-      <a href="#pruebalo">Pruébalo</a>
-      <a href="#porque">Por qué importa</a>
+      <a href="#servicios">Qué automatizamos</a>
+      <a href="#funciona">Cómo funciona</a>
       <a href="#como">Cómo empezamos</a>
       <a href="#formulario" class="pill">Hablemos</a>
     </nav>
@@ -491,332 +381,295 @@
 <section class="env hero">
   <h1>Quitamos el trabajo repetitivo que <i>consume las horas de tu equipo</i>.</h1>
   <p class="entradilla">
-    Montamos sistemas que hacen el trabajo repetitivo de tu empresa: atender lo que entra
-    por teléfono, correo o WhatsApp, y llevar <b>los procesos internos que hoy alguien saca
-    a mano cada semana</b>. Entienden qué hay que hacer, deciden según tus normas y lo
-    ejecutan en tus herramientas.
+    Desarrollamos sistemas que registran las facturas, tramitan los pedidos, controlan los
+    vencimientos y atienden a tus clientes. Trabajan <b>dentro de los programas que ya utilizas</b>,
+    con los criterios de tu empresa, y avisan a tu equipo cuando una decisión requiere a una persona.
   </p>
   <div class="acciones">
-    <a href="#formulario" class="btn">Hablemos 15 minutos</a>
-    <a href="#pruebalo" class="btn-2">Pruébalo tú mismo</a>
+    <a href="#formulario" class="btn">Solicitar una llamada</a>
+    <a href="#servicios" class="btn-2">Ver qué automatizamos</a>
   </div>
   <div class="tira">
-    <div class="p">Funcionando en <b>2 a 4 semanas</b></div>
-    <div class="p">Se conecta con <b>lo que ya usas</b></div>
-    <div class="p">Las herramientas quedan <b>a tu nombre</b></div>
+    <div class="p">Integrado con <b>tus sistemas actuales</b></div>
+    <div class="p">Supervisión y mantenimiento <b>incluidos</b></div>
+    <div class="p"><b>Sin permanencia</b></div>
   </div>
 </section>
 
-<!-- POR QUÉ IMPORTA -->
-<section class="porque" id="porque">
+<!-- YA CONFÍAN EN NOSOTROS -->
+<section class="confian" id="confian">
+  <div class="env">
+    <span class="etq">Ya confían en nosotros</span>
+    <div class="confian-cinta">
+      <ul class="confian-tanda">
+        <li><img class="confian-videla" src="logos/videla-color.png" width="321" height="260" alt="Grupo Videla"></li>
+        <li><img class="confian-lifepro" src="logos/lifepro-color.png" width="504" height="160" alt="LifePro Nutrition"></li>
+        <li><img class="confian-valdan" src="logos/valdan-color.svg" width="231" height="60" alt="Valdán Médica"></li>
+        <li><img class="confian-eras" src="logos/eras-color.png" width="645" height="160" alt="Fisioterapia Eras"></li>
+      </ul>
+      <ul class="confian-tanda" aria-hidden="true">
+        <li><img class="confian-videla" src="logos/videla-color.png" width="321" height="260" alt=""></li>
+        <li><img class="confian-lifepro" src="logos/lifepro-color.png" width="504" height="160" alt=""></li>
+        <li><img class="confian-valdan" src="logos/valdan-color.svg" width="231" height="60" alt=""></li>
+        <li><img class="confian-eras" src="logos/eras-color.png" width="645" height="160" alt=""></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ AUTOMATIZAMOS -->
+<section class="casos" id="servicios">
   <div class="env">
     <div class="cab">
-      <span class="etq">Por qué importa</span>
-      <h2>Ahora mismo todo esto depende de que <i>haya una persona</i>.</h2>
+      <span class="etq">Qué automatizamos</span>
+      <h2>Las tareas que tu equipo <i>deja de hacer a mano</i>.</h2>
+      <p>Son las funciones que más tiempo ocupan en administración y atención al cliente. Selecciona una para ver cómo queda resuelta.</p>
     </div>
-    <div class="escenas">
-      <div class="escena">
-        <h3>Alguien tiene que coger el teléfono</h3>
-        <p>Una llamada a las nueve de la noche. Un correo el domingo. Cuando alguien lo ve el lunes, esa persona ya ha llamado a otro.</p>
+    <div class="casos-rejilla">
+      <h3 class="caso-tit"><button type="button" class="caso-btn caso-on" id="caso-b1" aria-controls="caso-1" aria-expanded="true">Facturas y albaranes</button></h3>
+      <div class="caso caso-on" id="caso-1" role="region" aria-labelledby="caso-b1">
+        <div class="caso-hace">
+          <span class="caso-rot">Qué hace el sistema</span>
+          <ul>
+            <li>Lee cada factura que llega por correo, también las escaneadas.</li>
+            <li>Compara precios y cantidades con el pedido y el albarán.</li>
+            <li>La registra en tu programa y archiva el documento.</li>
+          </ul>
+        </div>
+        <div class="caso-vista">
+          <div class="caso-cab"><b>Facturas recibidas hoy</b><span>46 recibidas</span></div>
+          <div class="caso-fila"><div><b>Eléctricos Ribera · 666,71 €</b><span>Coincide con el pedido 884 y su albarán</span></div><em class="caso-ok">Registrada</em></div>
+          <div class="caso-fila"><div><b>Embalajes Costa · 1.284,00 €</b><span>Agrupa cinco albaranes de marzo</span></div><em class="caso-ok">Registrada</em></div>
+          <div class="caso-fila"><div><b>Suministros Peña · 912,40 €</b><span>38,40 € por encima del precio del pedido</span></div><em class="caso-ate">Por aprobar</em></div>
+          <div class="caso-fila"><div><b>Transportes Lara · 310,00 €</b><span>Ya se registró el 3 de marzo</span></div><em class="caso-ate">Duplicada</em></div>
+        </div>
+        <p class="caso-cierre">44 facturas registradas sin intervención. Tu equipo revisa dos.</p>
       </div>
-      <div class="escena">
-        <h3>Alguien tiene que pasar los datos</h3>
-        <p>Lo que llega por un canal hay que copiarlo a mano al CRM, al calendario o al ERP. Cada copia cuesta minutos y es una ocasión de equivocarse.</p>
+      <h3 class="caso-tit"><button type="button" class="caso-btn" id="caso-b2" aria-controls="caso-2" aria-expanded="false">Documentación y caducidades</button></h3>
+      <div class="caso" id="caso-2" role="region" aria-labelledby="caso-b2">
+        <div class="caso-hace">
+          <span class="caso-rot">Qué hace el sistema</span>
+          <ul>
+            <li>Identifica cada documento y lo archiva en su expediente.</li>
+            <li>Controla las caducidades de personal, vehículos y empresa.</li>
+            <li>Solicita lo que falta y prepara la documentación de cada cliente u obra.</li>
+          </ul>
+        </div>
+        <div class="caso-vista">
+          <div class="caso-cab"><b>Expedientes en curso</b><span>128 documentos vigentes</span></div>
+          <div class="caso-fila"><div><b>Obra Calle Mayor · 14 documentos</b><span>Completa y preparada para el cliente</span></div><em class="caso-ok">Lista</em></div>
+          <div class="caso-fila"><div><b>Furgoneta 2 · ITV</b><span>Caduca en 18 días</span></div><em class="caso-cur">Renovación solicitada</em></div>
+          <div class="caso-fila"><div><b>Montajes Norte · seguro de responsabilidad civil</b><span>Segunda solicitud enviada al proveedor</span></div><em class="caso-cur">Pendiente</em></div>
+          <div class="caso-fila"><div><b>J. Ruiz · formación en prevención</b><span>Certificado recibido sin firma</span></div><em class="caso-ate">Por revisar</em></div>
+        </div>
+        <p class="caso-cierre">La documentación está al día antes de que el cliente la pida.</p>
       </div>
-      <div class="escena">
-        <h3>Alguien tiene que acordarse</h3>
-        <p>Presupuestos sin seguimiento, pedidos sin confirmar, revisiones que tocaban hace dos semanas. Nadie lo hizo mal: no había quién.</p>
+      <h3 class="caso-tit"><button type="button" class="caso-btn" id="caso-b3" aria-controls="caso-3" aria-expanded="false">Consultas e incidencias</button></h3>
+      <div class="caso" id="caso-3" role="region" aria-labelledby="caso-b3">
+        <div class="caso-hace">
+          <span class="caso-rot">Qué hace el sistema</span>
+          <ul>
+            <li>Responde por teléfono, WhatsApp y correo a cualquier hora.</li>
+            <li>Consulta el estado real del pedido, la factura o la reserva.</li>
+            <li>Abre la incidencia y la sigue hasta su cierre.</li>
+          </ul>
+        </div>
+        <div class="caso-vista">
+          <div class="caso-cab"><b>Atención al cliente</b><span>Desde ayer a las 18:00</span></div>
+          <div class="caso-fila"><div><b>«¿Cuándo llega mi pedido?»</b><span>WhatsApp, 21:40 · en reparto, entrega mañana</span></div><em class="caso-ok">Resuelta</em></div>
+          <div class="caso-fila"><div><b>«Necesito un duplicado de la factura»</b><span>Correo, 22:15 · factura 2026-318 enviada</span></div><em class="caso-ok">Resuelta</em></div>
+          <div class="caso-fila"><div><b>«Ha llegado una caja dañada»</b><span>Teléfono, 8:05 · reclamación abierta al transportista</span></div><em class="caso-cur">En seguimiento</em></div>
+          <div class="caso-fila"><div><b>«Quiero revisar mis condiciones»</b><span>Teléfono, 8:30 · traspaso al comercial con el resumen</span></div><em class="caso-ate">Traspasada</em></div>
+        </div>
+        <p class="caso-cierre">Tu equipo recibe solo los casos que requieren su criterio.</p>
+      </div>
+      <h3 class="caso-tit"><button type="button" class="caso-btn" id="caso-b4" aria-controls="caso-4" aria-expanded="false">Pedidos, stock y entregas</button></h3>
+      <div class="caso" id="caso-4" role="region" aria-labelledby="caso-b4">
+        <div class="caso-hace">
+          <span class="caso-rot">Qué hace el sistema</span>
+          <ul>
+            <li>Interpreta los pedidos que llegan por correo, WhatsApp o teléfono.</li>
+            <li>Comprueba tarifa, existencias y situación de pago del cliente.</li>
+            <li>Registra el pedido, actualiza las existencias y confirma la entrega.</li>
+          </ul>
+        </div>
+        <div class="caso-vista">
+          <div class="caso-cab"><b>Pedidos recibidos</b><span>Para servir el jueves</span></div>
+          <div class="caso-fila"><div><b>Hotel Alameda · 46 líneas</b><span>PDF recibido por correo, tarifa de cliente aplicada</span></div><em class="caso-ok">Registrado</em></div>
+          <div class="caso-fila"><div><b>Bar Peñalver · 20 cajas</b><span>WhatsApp, 23:14 · entrega confirmada</span></div><em class="caso-ok">Registrado</em></div>
+          <div class="caso-fila"><div><b>Restaurante Marina · 8 cajas</b><span>Referencia sin existencias, alternativa ofrecida</span></div><em class="caso-cur">En curso</em></div>
+          <div class="caso-fila"><div><b>Cafetería Sol · 12 cajas</b><span>Tiene dos facturas vencidas</span></div><em class="caso-ate">Retenido</em></div>
+        </div>
+        <p class="caso-cierre">Los pedidos de la noche están en el sistema a primera hora.</p>
+      </div>
+      <h3 class="caso-tit"><button type="button" class="caso-btn" id="caso-b5" aria-controls="caso-5" aria-expanded="false">Contabilidad y banco</button></h3>
+      <div class="caso" id="caso-5" role="region" aria-labelledby="caso-b5">
+        <div class="caso-hace">
+          <span class="caso-rot">Qué hace el sistema</span>
+          <ul>
+            <li>Cruza los movimientos del banco con las facturas y los recibos.</li>
+            <li>Identifica pagos parciales, agrupados y devoluciones.</li>
+            <li>Prepara la documentación del periodo para la gestoría.</li>
+          </ul>
+        </div>
+        <div class="caso-vista">
+          <div class="caso-cab"><b>Movimientos del banco</b><span>Semana 11</span></div>
+          <div class="caso-fila"><div><b>Transferencia · 4.120,00 €</b><span>Cubre las facturas 318 y 322</span></div><em class="caso-ok">Conciliada</em></div>
+          <div class="caso-fila"><div><b>Transferencia · 1.500,00 €</b><span>Pago parcial de la factura 331, quedan 740,00 €</span></div><em class="caso-ok">Conciliada</em></div>
+          <div class="caso-fila"><div><b>Cargo en tarjeta · 89,90 €</b><span>Sin factura, solicitada al proveedor</span></div><em class="caso-cur">En curso</em></div>
+          <div class="caso-fila"><div><b>Recibo devuelto · 560,00 €</b><span>Bar Peñalver, factura 305</span></div><em class="caso-ate">Por decidir</em></div>
+        </div>
+        <p class="caso-cierre">El cierre de mes empieza con los movimientos ya conciliados.</p>
+      </div>
+      <h3 class="caso-tit"><button type="button" class="caso-btn" id="caso-b6" aria-controls="caso-6" aria-expanded="false">Cobros y vencimientos</button></h3>
+      <div class="caso" id="caso-6" role="region" aria-labelledby="caso-b6">
+        <div class="caso-hace">
+          <span class="caso-rot">Qué hace el sistema</span>
+          <ul>
+            <li>Revisa a diario lo vencido y lo próximo a vencer.</li>
+            <li>Envía los recordatorios en los plazos que definas.</li>
+            <li>Controla el riesgo de cada cliente y los plazos del seguro de crédito.</li>
+          </ul>
+        </div>
+        <div class="caso-vista">
+          <div class="caso-cab"><b>Facturas pendientes de cobro</b><span>Hoy</span></div>
+          <div class="caso-fila"><div><b>Residencial El Encinar · 940,00 €</b><span>Vence el lunes, con recordatorio previo</span></div><em class="caso-cur">Programado</em></div>
+          <div class="caso-fila"><div><b>Hotel Alameda · 3.400,00 €</b><span>Doce días vencida, segundo recordatorio enviado</span></div><em class="caso-cur">En seguimiento</em></div>
+          <div class="caso-fila"><div><b>Grupo Olmedo · 1.260,00 €</b><span>Transferencia recibida esta mañana</span></div><em class="caso-ok">Cobrada</em></div>
+          <div class="caso-fila"><div><b>Talleres Moreno · 2.180,00 €</b><span>Cinco días para comunicarlo al seguro</span></div><em class="caso-ate">Requiere decisión</em></div>
+        </div>
+        <p class="caso-cierre">Cada impago se gestiona dentro de plazo.</p>
+      </div>
+      <h3 class="caso-tit"><button type="button" class="caso-btn" id="caso-b7" aria-controls="caso-7" aria-expanded="false">Presupuestos y seguimiento</button></h3>
+      <div class="caso" id="caso-7" role="region" aria-labelledby="caso-b7">
+        <div class="caso-hace">
+          <span class="caso-rot">Qué hace el sistema</span>
+          <ul>
+            <li>Responde a cada solicitud de la web, los portales o el correo.</li>
+            <li>Recoge los datos y prepara el presupuesto con tus tarifas.</li>
+            <li>Hace el seguimiento hasta obtener respuesta.</li>
+          </ul>
+        </div>
+        <div class="caso-vista">
+          <div class="caso-cab"><b>Solicitudes abiertas</b><span>Esta semana</span></div>
+          <div class="caso-fila"><div><b>Clínica Arenal · mantenimiento anual</b><span>Presupuesto preparado con tu tarifa</span></div><em class="caso-ate">Por aprobar</em></div>
+          <div class="caso-fila"><div><b>Comunidad Los Pinos · 2.750,00 €</b><span>Enviado hace cinco días, seguimiento hecho</span></div><em class="caso-cur">En seguimiento</em></div>
+          <div class="caso-fila"><div><b>Marta Gil · solicitud de la web</b><span>Datos completos, llamada fijada el martes</span></div><em class="caso-ok">Con el comercial</em></div>
+          <div class="caso-fila"><div><b>Hostal Ribera · 1.180,00 €</b><span>Aceptado por correo</span></div><em class="caso-ok">Aceptado</em></div>
+        </div>
+        <p class="caso-cierre">Cada solicitud recibe respuesta y seguimiento.</p>
+      </div>
+      <h3 class="caso-tit"><button type="button" class="caso-btn" id="caso-b8" aria-controls="caso-8" aria-expanded="false">Citas y reservas</button></h3>
+      <div class="caso" id="caso-8" role="region" aria-labelledby="caso-b8">
+        <div class="caso-hace">
+          <span class="caso-rot">Qué hace el sistema</span>
+          <ul>
+            <li>Da, cambia y anula citas sobre tu agenda real.</li>
+            <li>Envía recordatorios y recoge las confirmaciones.</li>
+            <li>Ofrece los huecos libres a la lista de espera.</li>
+          </ul>
+        </div>
+        <div class="caso-vista">
+          <div class="caso-cab"><b>Agenda del martes</b><span>18 citas</span></div>
+          <div class="caso-fila"><div><b>10:00 · primera visita</b><span>Solicitada por teléfono a las 20:30</span></div><em class="caso-ok">Confirmada</em></div>
+          <div class="caso-fila"><div><b>11:00 · revisión</b><span>Cambiada del lunes al martes por WhatsApp</span></div><em class="caso-ok">Confirmada</em></div>
+          <div class="caso-fila"><div><b>12:00 · hueco por anulación</b><span>Ofrecido a la lista de espera</span></div><em class="caso-cur">En curso</em></div>
+          <div class="caso-fila"><div><b>17:00 · consulta médica</b><span>El cliente pide hablar con el especialista</span></div><em class="caso-ate">Traspasada</em></div>
+        </div>
+        <p class="caso-cierre">La agenda se completa también fuera del horario de atención.</p>
+      </div>
+      <h3 class="caso-tit"><button type="button" class="caso-btn" id="caso-b9" aria-controls="caso-9" aria-expanded="false">Datos e informes</button></h3>
+      <div class="caso" id="caso-9" role="region" aria-labelledby="caso-b9">
+        <div class="caso-hace">
+          <span class="caso-rot">Qué hace el sistema</span>
+          <ul>
+            <li>Mantiene al día las fichas de clientes en tu ERP o CRM.</li>
+            <li>Reúne los datos de tus programas, sin preparar hojas de Excel.</li>
+            <li>Envía el informe a cada responsable con la periodicidad que elijas.</li>
+          </ul>
+        </div>
+        <div class="caso-vista">
+          <div class="caso-cab"><b>Informe semanal de dirección</b><span>Lunes, 8:00</span></div>
+          <div class="caso-fila"><div><b>Ventas · 48.300 €</b><span>6 % más que la semana anterior</span></div><em class="caso-ok">Actualizado</em></div>
+          <div class="caso-fila"><div><b>Pedidos servidos en plazo · 97 %</b><span>Tres retrasos, con su motivo</span></div><em class="caso-ok">Actualizado</em></div>
+          <div class="caso-fila"><div><b>Fichas de clientes · 212 revisadas</b><span>Nueve sin correo de facturación, solicitado</span></div><em class="caso-cur">En curso</em></div>
+          <div class="caso-fila"><div><b>Margen de Embalajes Costa</b><span>Ha bajado cuatro puntos en un mes</span></div><em class="caso-ate">A revisar</em></div>
+        </div>
+        <p class="caso-cierre">La información llega preparada para decidir.</p>
       </div>
     </div>
-    <div class="cuenta">
-      <p>Haz la cuenta con tus números. Suma las horas que se van cada semana en atender, copiar datos y perseguir lo pendiente. Si sale <i>media jornada al día</i>, ahora mismo estás pagando media persona para eso. Y eso es solo el tiempo: aparte está lo que valen los clientes que se van cuando nadie coge el teléfono.</p>
+    <p class="casos-pie"><b>Todo queda registrado:</b> qué ha hecho el sistema, qué está pendiente y qué requiere tu aprobación.
+    Empezamos por el proceso que más horas consume y el resto se incorpora por fases. Si el tuyo no aparece en la lista,
+    <a href="#formulario">consúltanos</a>.</p>
+    <p class="casos-nota">Ejemplos con datos ficticios. Cada sistema se desarrolla según los programas y los criterios de cada empresa.</p>
+  </div>
+</section>
+
+<!-- POR QUÉ AUTOMATIZARLO -->
+<section class="porque" id="porque">
+  <div class="env porque-dos">
+    <div class="porque-izq">
+      <span class="etq">Por qué automatizarlo</span>
+      <h2>Más capacidad de gestión, <i>sin ampliar la plantilla</i>.</h2>
+      <p>Cuando una empresa crece, también lo hace su trabajo administrativo: facturas y pedidos que
+      registrar, cobros que reclamar, documentación que actualizar y consultas que atender. El sistema
+      asume ese volumen dentro de tus programas y tu equipo conserva el control.</p>
+      <p>En una llamada de quince minutos te indicamos qué parte se puede automatizar en tu empresa y
+      con qué coste.</p>
+      <a href="#formulario" class="btn">Solicitar una llamada</a>
+    </div>
+    <div class="ventajas">
+        <div class="ventaja">
+          <h3>Atención continua</h3>
+          <p>Las facturas, los pedidos y las consultas se tramitan cuando llegan, a cualquier hora, también en festivos y periodos de vacaciones.</p>
+        </div>
+        <div class="ventaja">
+          <h3>Control en cada operación</h3>
+          <p>Cada registro se comprueba con las normas de tu empresa antes de darse por válido. Las excepciones se trasladan al responsable con toda la información.</p>
+        </div>
+        <div class="ventaja">
+          <h3>Continuidad del servicio</h3>
+          <p>El trabajo mantiene su ritmo durante las ausencias y los picos de actividad. La supervisión y el mantenimiento del sistema corren de nuestra cuenta.</p>
+        </div>
+        <div class="ventaja">
+          <h3>Coste fijo y conocido</h3>
+          <p>Una cuota mensual acordada desde el principio, sin permanencia, que se abona a partir de la puesta en marcha.</p>
+        </div>
     </div>
   </div>
 </section>
 
-<section class="cadena">
+<section class="cadena" id="funciona">
   <div class="env">
     <span class="etq">Cómo funciona</span>
-    <h2>Las normas <i>las pones tú</i>.</h2>
-    <p class="lead">Antes de montar nada escribimos contigo cómo trabajáis: qué precios se dan, qué plazos
-    hay, qué se considera urgente y quién se encarga de cada cosa. El sistema no improvisa. Cuando
-    entra algo, consulta esas normas y hace lo que harías tú.</p>
+    <h2>Nos adaptamos al 100 % <i>a tu forma de trabajar</i>.</h2>
+    <p class="lead">No tienes que cambiar de programas ni de procedimientos. Antes de empezar documentamos
+    cómo trabaja tu empresa y desarrollamos el sistema a medida, con los mismos criterios que aplica hoy tu equipo.</p>
     <div class="cad-flujo">
       <div class="cad-col">
-        <div class="t">Puede entrar por</div>
+        <div class="t">Punto de partida</div>
         <div class="cad-lista">
-          <div class="cad-item">Una llamada</div>
+          <div class="cad-item">Una factura o un documento</div>
           <div class="cad-item">Un correo o un WhatsApp</div>
-          <div class="cad-item">Un documento que llega</div>
-          <div class="cad-item">Una fecha que se cumple</div>
+          <div class="cad-item">Una llamada</div>
+          <div class="cad-item">Un vencimiento</div>
         </div>
       </div>
       <div class="cad-flecha" aria-hidden="true">→</div>
       <div class="cad-col">
-        <div class="t">Se decide con</div>
-        <div class="cad-nucleo"><b>Tus normas</b><span>precios, plazos, urgencias,<br>quién se encarga de qué</span></div>
+        <div class="t">Se gestiona según</div>
+        <div class="cad-nucleo"><b>Tu forma de trabajar</b><span>precios, plazos, prioridades<br>y responsables</span></div>
       </div>
       <div class="cad-flecha" aria-hidden="true">→</div>
       <div class="cad-col">
-        <div class="t">Y acaba hecho en</div>
+        <div class="t">Queda registrado en</div>
         <div class="cad-lista">
+          <div class="cad-item">Tu programa de gestión</div>
           <div class="cad-item">Tu CRM</div>
-          <div class="cad-item">Tu calendario</div>
-          <div class="cad-item">Tu ERP</div>
-          <div class="cad-item">El aviso a quien toca</div>
+          <div class="cad-item">Tu agenda</div>
+          <div class="cad-item">Tu archivo de documentos</div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- DEMO 01 -->
-<section class="demo-sec" id="pruebalo">
-  <div class="env">
-    <div class="cab">
-      <span class="num-demo">Empieza con · una llamada</span>
-      <h2>Llámalo y <i>compruébalo tú mismo</i>.</h2>
-      <p>La atención telefónica es una de las cosas que automatizamos, y esta es una demostración de cómo funciona. Al otro lado hay un asistente real, montado con las normas de una clínica de ejemplo: coge la llamada, entiende qué necesita quien llama, aplica esas normas y cierra la cita. En tu negocio sería lo mismo, con tus servicios y tus normas.</p>
-    </div>
-
-    <div class="telefono">
-      <span class="lab">Llámalo y pídele una cita</span>
-      <a href="tel:+34854624769">854 62 47 69</a>
-      <p class="pie">Contesta a cualquier hora y no hace falta que digas quién eres.</p>
-    </div>
-
-    <p class="puente">
-      Y esto es lo que no se oye por teléfono. A la izquierda, una llamada como la que puedes
-      hacer tú ahora. A la derecha, <b>lo que quedaría hecho en tus sistemas</b> si ese asistente
-      fuera el de tu clínica. La demo del teléfono es solo la conversación: lo de la derecha se
-      monta con tus herramientas.
-    </p>
-
-    <div class="tarj">
-      <div class="tarj-cab">
-        <span>Llamada entrante, con la clínica ya cerrada</span>
-        <span class="reloj">Martes · 20:47</span>
-      </div>
-      <div class="dos">
-        <div class="charla">
-          <div class="turno"><span class="quien">Paciente</span><p class="dice">Buenas, se me ha roto una muela esta tarde comiendo y me duele bastante.</p></div>
-          <div class="turno ia"><span class="quien">Itálica</span><p class="dice">Vaya. ¿Le duele ahora mismo?</p></div>
-          <div class="turno"><span class="quien">Paciente</span><p class="dice">Sí, bastante. No he podido ni cenar.</p></div>
-          <div class="turno ia"><span class="quien">Itálica</span><p class="dice">Vale, entonces le damos prioridad y le busco la cita más cercana. Hoy ya hemos cerrado, pero mañana a las nueve tengo hueco. ¿Le viene bien?</p></div>
-          <div class="turno"><span class="quien">Paciente</span><p class="dice">Sí, perfecto.</p></div>
-          <div class="turno ia"><span class="quien">Itálica</span><p class="dice">Muy bien. ¿Me dice su nombre y un teléfono de contacto?</p></div>
-          <div class="turno"><span class="quien">Paciente</span><p class="dice">Javier Ortega. Seis dos siete, tres uno cuatro, cero nueve dos.</p></div>
-          <div class="turno ia"><span class="quien">Itálica</span><p class="dice">Estupendo, Javier. Le veo de cuando vino a la limpieza, así que ya tengo su historial. Pues mañana a las nueve con el doctor Sanz, y le mando la confirmación por WhatsApp. Venga, que descanse.</p></div>
-        </div>
-        <div class="acc">
-          <div class="acc-cab">En tus sistemas, mientras habla</div>
-          <div class="acc-fila">
-            <div><span class="sis">Tu fichero de pacientes</span><p>Javier Ortega, alta en 2024. Última visita, una limpieza hace dos años.</p></div>
-            <span class="chip lee">Lee</span>
-          </div>
-          <div class="acc-fila">
-            <div><span class="sis">Tu agenda</span><p>Huecos reales de mañana. Descarta los de la doctora Peña, que lleva ortodoncia: esto es para el doctor Sanz.</p></div>
-            <span class="chip lee">Lee</span>
-          </div>
-          <div class="acc-fila regla">
-            <div><span class="sis">Tus normas</span><p>Dolor + diente roto = urgencia. Primer hueco disponible, sin preguntar preferencia. Urgencia médica real: al 112, sin cita.</p></div>
-            <span class="chip rg">Decide</span>
-          </div>
-          <div class="acc-fila">
-            <div><span class="sis">Tu agenda</span><p>9:00 con el doctor Sanz. <b>Bloqueado</b> mientras hablan, para que nadie lo coja, y <b>confirmado</b> en cuanto acepta.</p></div>
-            <span class="chip ok">Escribe</span>
-          </div>
-          <div class="acc-fila">
-            <div><span class="sis">Tu ficha de paciente</span><p>Motivo en sus palabras: «Se me ha roto una muela comiendo»</p></div>
-            <span class="chip ok">Escribe</span>
-          </div>
-          <div class="acc-fila">
-            <div><span class="sis">Tu WhatsApp</span><p>Confirmación al paciente con día, hora y dirección. Y aviso al doctor Sanz antes de abrir.</p></div>
-            <span class="chip ok">Escribe</span>
-          </div>
-        </div>
-      </div>
-      <div class="tarj-pie">Eran las <b>20:47 de un martes</b> y la clínica llevaba veinte minutos cerrada. Al abrir, la cita ya estaba puesta y el doctor sabía por qué. <b>Antes, esa llamada se perdía.</b></div>
-    </div>
-  </div>
-</section>
-
-<!-- DEMO 02 -->
-<section class="demo-sec alt">
-  <div class="env">
-    <div class="cab">
-      <span class="num-demo">Empieza con · un WhatsApp</span>
-      <h2>Un pedido que entra por WhatsApp <i>a las once de la noche</i>.</h2>
-      <p>Un mensaje escrito sigue el mismo recorrido que una llamada y acaba en el mismo sitio.</p>
-    </div>
-
-    <div class="tarj">
-      <div class="tarj-cab">
-        <span>WhatsApp entrante</span>
-        <span class="reloj">23:14</span>
-      </div>
-      <div class="dos">
-        <div class="msg">
-          <div class="msg-meta">+34 6·· ··· ··7 · número no guardado</div>
-          <p class="msg-burbuja">Buenas, ponme 20 cajas de langostino cocido 40/60 para el jueves. Misma dirección de siempre.</p>
-          <p class="msg-resp">
-            Confirmado, Manolo. 20 cajas de langostino cocido 40/60 para el jueves, a Bar Peñalver. Total 486,00 € sin IVA. Si necesitas cambiar algo, dímelo hasta el miércoles a mediodía.
-            <span class="m">Respondido a las 23:14 · 11 segundos después</span>
-          </p>
-        </div>
-        <div class="acc">
-          <div class="acc-fila">
-            <div><span class="sis">Cliente</span><p>Identificado por el número: <b>Bar Peñalver</b>, cuenta 4471, reparto martes y jueves.</p></div>
-            <span class="chip ok">Hecho</span>
-          </div>
-          <div class="acc-fila">
-            <div><span class="sis">Catálogo</span><p>Referencia localizada: langostino cocido 40/60, caja de 2 kg.</p></div>
-            <span class="chip ok">Hecho</span>
-          </div>
-          <div class="acc-fila">
-            <div><span class="sis">Stock</span><p>Comprobado. Hay 60 cajas. El pedido entra.</p></div>
-            <span class="chip ok">Hecho</span>
-          </div>
-          <div class="acc-fila">
-            <div><span class="sis">ERP</span><p>Pedido creado con la dirección habitual y entrega el jueves.</p></div>
-            <span class="chip ok">Hecho</span>
-          </div>
-          <div class="acc-fila regla">
-            <div><span class="sis">Y cuando no cuadra</span><p>Sin stock no se lo inventa: responde con lo que sí hay y te avisa. Con facturas vencidas, el pedido queda retenido y salta al comercial.</p></div>
-            <span class="chip rg">Regla</span>
-          </div>
-        </div>
-      </div>
-      <div class="tarj-pie">Al día siguiente el pedido ya está en el sistema. <b>Nadie lo tecleó.</b></div>
-    </div>
-  </div>
-</section>
-
-<!-- DEMO 03 -->
-<section class="demo-sec">
-  <div class="env">
-    <div class="cab">
-      <span class="num-demo">Empieza con · un parte de trabajo</span>
-      <h2>Una foto al terminar y el servicio <i>queda facturado</i>.</h2>
-      <p>El técnico acaba, hace una foto del parte y la manda por WhatsApp. Con eso se cierra el servicio, se calculan las horas y el material con tus tarifas, y la factura sale sola. Nadie tiene que volver a la oficina a teclear nada.</p>
-    </div>
-
-    <div class="tarj">
-      <div class="tarj-cab">
-        <span>WhatsApp del técnico</span>
-        <span class="reloj">18:40</span>
-      </div>
-      <div class="dos">
-        <div class="msg">
-          <div class="msg-meta">Rubén · técnico de zona norte</div>
-          <div class="doc-adj">
-            <span class="ext">FOTO</span>
-            <span>parte_4471.jpg</span>
-          </div>
-          <p class="msg-burbuja">Terminado lo del Residencial El Encinar. Desatascada la bajante del garaje y limpieza de arqueta. Dos horas. He usado dos metros de tubo y una junta.</p>
-          <p class="msg-resp">
-            Recibido, Rubén. Servicio cerrado y factura emitida.
-            <span class="m">Respondido a las 18:41 · 47 segundos después</span>
-          </p>
-        </div>
-        <div class="acc">
-          <div class="acc-cab">En tus sistemas, sin que nadie entre</div>
-          <div class="acc-fila">
-            <div><span class="sis">Tu sistema</span><p>Residencial El Encinar, cliente 3182. Tenía un aviso abierto esta mañana por un atasco en el garaje.</p></div>
-            <span class="chip lee">Lee</span>
-          </div>
-          <div class="acc-fila">
-            <div><span class="sis">El parte</span><p>De la foto y del mensaje: 2 horas de mano de obra, 2 metros de tubo y una junta.</p></div>
-            <span class="chip lee">Lee</span>
-          </div>
-          <div class="acc-fila regla">
-            <div><span class="sis">Tus tarifas</span><p>Mano de obra a 45 €/h y material a precio de tarifa. Esta comunidad tiene un 10 % pactado por contrato de mantenimiento, así que se aplica.</p></div>
-            <span class="chip rg">Decide</span>
-          </div>
-          <div class="acc-fila">
-            <div><span class="sis">Tu sistema</span><p>Servicio cerrado y enlazado al aviso de esta mañana. Deja de figurar como pendiente.</p></div>
-            <span class="chip ok">Escribe</span>
-          </div>
-          <div class="acc-fila">
-            <div><span class="sis">Tu facturación</span><p>90 € de mano de obra + 30 € de material, menos el 10 %. <b>Factura de 108 € emitida y enviada al cliente.</b></p></div>
-            <span class="chip ok">Escribe</span>
-          </div>
-        </div>
-      </div>
-      <div class="tarj-pie">Rubén no ha vuelto a la oficina y nadie ha tecleado nada. <b>La factura salió a las 18:41.</b></div>
-    </div>
-  </div>
-</section>
-
-<!-- DEMO 04 -->
-<section class="demo-sec alt">
-  <div class="env">
-    <div class="cab">
-      <span class="num-demo">Empieza · sin que nadie haga nada</span>
-      <h2>Te dice qué tienes pendiente y <i>cuál era el siguiente paso</i>.</h2>
-      <p>Cada presupuesto, cada pedido y cada cliente abierto tiene un siguiente paso y una fecha. El sistema los repasa todos cada noche y por la mañana te dice cuáles se han pasado de fecha. No hay que entrar a mirar, ni acordarse, ni fiarse de que alguien lo lleve al día.</p>
-    </div>
-
-    <div class="tarj">
-      <div class="tarj-cab">
-        <span>Correo de las 8:00</span>
-        <span class="reloj">Lunes 17</span>
-      </div>
-      <div class="dos">
-        <div class="correo">
-          <div class="correo-cab">
-            <p class="asunto">4 asuntos por revisar</p>
-            <span class="de">2 con el siguiente paso ya vencido</span>
-          </div>
-
-          <div class="pdte">
-            <div>
-              <b>Hotel Alameda</b> · presupuesto de 3.400 €
-              <span>Siguiente paso: llamar a Marisa Duarte</span>
-            </div>
-            <span class="sem urg">Venció el jueves</span>
-          </div>
-          <div class="pdte">
-            <div>
-              <b>Pedido 2026-1184</b> · Suministros Peña
-              <span>Siguiente paso: confirmar la fecha de entrega</span>
-            </div>
-            <span class="sem urg">Venció ayer</span>
-          </div>
-          <div class="pdte">
-            <div>
-              <b>Residencial El Encinar</b> · contrato de mantenimiento
-              <span>Siguiente paso: enviar la renovación</span>
-            </div>
-            <span class="sem med">Vence en 18 días</span>
-          </div>
-          <div class="pdte">
-            <div>
-              <b>Talleres Moreno</b> · visita comercial
-              <span>Siguiente paso: pasar la propuesta por escrito</span>
-            </div>
-            <span class="sem med">Vence el viernes</span>
-          </div>
-          <p class="pie-correo">Ordenados por lo que lleva más tiempo parado. Lo que se resuelve desaparece solo de la lista al día siguiente.</p>
-        </div>
-
-        <div class="acc">
-          <div class="acc-cab">Lo que ha pasado durante la noche</div>
-          <div class="acc-fila">
-            <div><span class="sis">Tus sistemas</span><p>Repasa todo lo que sigue abierto y mira la fecha del siguiente paso de cada uno: presupuestos, pedidos, contratos y clientes.</p></div>
-            <span class="chip lee">Lee</span>
-          </div>
-          <div class="acc-fila regla">
-            <div><span class="sis">Tus normas</span><p>Lo que se pasó de fecha va a tu correo. Lo que vence dentro de un mes, avisado con antelación. Lo que ya se hizo sale de la lista sin que nadie lo cierre a mano.</p></div>
-            <span class="chip rg">Decide</span>
-          </div>
-          <div class="acc-fila">
-            <div><span class="sis">Tu correo</span><p>Un solo correo a las ocho, con los 4 asuntos que necesitan algo y el siguiente paso de cada uno escrito.</p></div>
-            <span class="chip ok">Escribe</span>
-          </div>
-        </div>
-      </div>
-      <div class="tarj-pie">Esta mañana solo <b>4 asuntos necesitaban algo</b>. La diferencia con revisarlo a mano no es el tiempo que se tarda: es que <b>a mano se revisa lo que uno recuerda</b>, y aquí se revisa todo lo que hay abierto.</div>
     </div>
   </div>
 </section>
@@ -830,21 +683,21 @@
     <div class="paso">
       <span class="n">01</span>
       <h3>Hablamos quince minutos</h3>
-      <p>Te preguntamos por tu proceso real: qué entra, por dónde, quién lo toca y dónde acaba. Si no vemos un ahorro claro de tiempo o de dinero, te lo decimos y no seguimos.</p>
+      <p>Analizamos tu proceso real: qué entra, por qué canal, quién lo gestiona y dónde termina. Si no vemos un ahorro claro de tiempo o de dinero, te lo decimos y no seguimos.</p>
     </div>
     <div class="paso">
       <span class="n">02</span>
-      <h3>Entendemos vuestra forma de trabajar</h3>
-      <p>Precios, servicios, plazos, excepciones, y esas cosas que solo sabe quien lleva años ahí. Es la parte que más te toca a ti, y son un par de sesiones.</p>
+      <h3>Documentamos tu forma de trabajar</h3>
+      <p>Precios, servicios, plazos, excepciones y los criterios que solo conoce quien lleva años en la empresa. Es la parte que requiere a tu equipo: un par de sesiones.</p>
     </div>
     <div class="paso">
       <span class="n">03</span>
       <h3>No entra en producción hasta que lo apruebas</h3>
-      <p>Lo montamos, lo probamos contigo y lo ajustamos las veces que haga falta. No atiende a un cliente real hasta que confirmas que hace exactamente lo que acordamos.</p>
+      <p>Lo desarrollamos, lo probamos contigo y lo ajustamos. No trabaja con casos reales hasta que confirmas que hace exactamente lo acordado.</p>
     </div>
   </div>
   <div class="compromiso">
-    <p>Antes de venderte nada miramos tu proceso. Si no vemos ahorro claro, te lo decimos y no seguimos.</p>
+    <p>Antes de presentarte una propuesta analizamos tu proceso. Si no vemos un ahorro claro, te lo decimos.</p>
     <p class="firma"><b>Luis Valpuesta</b> · Itálica IA</p>
   </div>
 </section>
@@ -854,31 +707,35 @@
   <div class="env">
     <div class="cab">
       <span class="etq">Preguntas</span>
-      <h2>Lo que nos preguntan <i>en la primera reunión</i>.</h2>
+      <h2>Dudas habituales <i>antes de empezar</i>.</h2>
     </div>
     <details>
       <summary>¿Cuánto cuesta?</summary>
-      <p>Hay un pago único de implementación, que depende de lo que haya que montar y de con cuántos sistemas se conecte, y después una cuota mensual. En la llamada de quince minutos te damos un rango ajustado a tu caso, y para eso no tienes que comprometerte a nada.</p>
+      <p>Una cuota mensual fija, según lo que haya que desarrollar y los sistemas que haya que conectar. Empieza cuando has comprobado que el sistema funciona, y no hay permanencia. Si el montaje tuviera coste, lo conocerías antes de empezar. En la primera llamada te damos un rango orientativo, sin compromiso.</p>
     </details>
     <details>
-      <summary>¿Se conecta con el programa que ya usamos?</summary>
-      <p>Casi siempre. Trabajamos sobre lo que ya tenéis: el programa de gestión, la agenda, el CRM o el ERP. Si tiene forma de conectarse, nos conectamos. Y si no la tiene, lo comprobamos antes de que te comprometas a nada, no después de empezar.</p>
+      <summary>¿Se integra con los programas que ya utilizamos?</summary>
+      <p>Sí. Nos conectamos a tu programa de facturación, ERP, CRM, agenda, tienda online, correo o WhatsApp. Si el programa no ofrece una conexión propia, la desarrollamos nosotros. Hasta ahora nos hemos integrado con todos los sistemas de nuestros clientes, y antes de que adquieras ningún compromiso te explicamos cómo lo haríamos con los tuyos.</p>
     </details>
     <details>
-      <summary>¿Los datos salen de nuestra empresa?</summary>
-      <p>No tienen por qué. El sistema puede funcionar dentro de vuestros propios servidores, y entonces la información no sale de la empresa en ningún momento. Lo hacemos así siempre que el cliente lo prefiere o el tipo de dato lo aconseja.</p>
+      <summary>¿Dónde se tratan nuestros datos?</summary>
+      <p>El sistema puede funcionar en tus propios servidores o en los nuestros. Antes de empezar te detallamos por escrito qué datos se tratan, dónde y con qué proveedores, y firmamos contigo un contrato de protección de datos.</p>
     </details>
     <details>
-      <summary>¿Tiene que coger todas las llamadas?</summary>
-      <p>No, eso lo decidís vosotros. Puede atender solo lo que hoy se os escapa —cuando está comunicando, fuera de horario o después de unos tonos sin que nadie lo coja— o atender siempre. Lo habitual al empezar es dejarlo solo para lo que ahora se pierde, y ampliarlo más adelante si os convence.</p>
+      <summary>¿Qué ocurre si hay una duda o un fallo?</summary>
+      <p>Ante una duda, el sistema no decide por su cuenta: deja el caso pendiente y consulta a tu equipo. Si algo deja de funcionar, recibimos un aviso y lo resolvemos. La supervisión, el mantenimiento y las correcciones están incluidos en la cuota.</p>
     </details>
     <details>
-      <summary>¿Y si más adelante queremos cambiar cosas?</summary>
-      <p>Se cambian. Los precios, los horarios, los plazos, qué se considera urgente o quién se encarga de cada cosa son normas vuestras, y se ajustan cuando hagan falta. No hay que rehacer nada ni volver a empezar.</p>
+      <summary>¿Sustituye a alguien del equipo?</summary>
+      <p>No. Asume la parte repetitiva para que tu equipo se dedique a lo que necesita a una persona: el trato con el cliente, las excepciones y las decisiones.</p>
+    </details>
+    <details>
+      <summary>¿Se puede modificar más adelante?</summary>
+      <p>Sí. Los precios, los horarios, los plazos, las prioridades y los responsables son normas de tu empresa, y se ajustan cuando lo necesites sin rehacer el sistema.</p>
     </details>
     <details>
       <summary>¿Cuánto se tarda en ponerlo en marcha?</summary>
-      <p>Depende del proyecto. Hay automatizaciones funcionando en unos días y otras, con más integraciones de por medio, que llevan algunas semanas. En la primera llamada te decimos en qué franja está lo tuyo. La mayor parte de ese tiempo no os ocupa a vosotros: lo único que depende de vuestra agenda es la sesión en la que nos contáis cómo trabajáis.</p>
+      <p>Depende del proyecto: desde unos días hasta varias semanas, según las integraciones que requiera. En la primera llamada te damos un plazo orientativo. De tu equipo necesitamos las sesiones iniciales y la validación final.</p>
     </details>
   </div>
 </section>
@@ -888,7 +745,7 @@
   <div class="env">
     <span class="etq">Siguiente paso</span>
     <h2>Quince minutos y te decimos si <i>te compensa</i>.</h2>
-    <p>Miramos tu proceso real. Si no vemos un ahorro claro de tiempo o de dinero, te lo decimos y no seguimos. Y si lo vemos, sales de la llamada sabiendo qué se puede automatizar, cuánto costaría y en cuánto tiempo estaría funcionando.</p>
+    <p>Analizamos tu proceso y, si hay un ahorro claro, sabrás qué se puede automatizar, cuánto costaría y en qué plazo estaría funcionando.</p>
     <a href="#formulario" class="btn">Reservar la llamada</a>
     <p class="pie-cta">Por videollamada o por teléfono, como prefieras.</p>
   </div>
@@ -899,8 +756,8 @@
   <div class="env">
     <div class="cab" style="text-align:center">
       <span class="etq">Reservar la llamada</span>
-      <h2 style="margin-left:auto;margin-right:auto">Cuéntanos qué <i>queréis automatizar</i>.</h2>
-      <p style="margin-left:auto;margin-right:auto">Nos sirve para preparar la llamada y no gastarla en preguntas básicas. Te escribimos para acordar el día y la hora.</p>
+      <h2 style="margin-left:auto;margin-right:auto">Cuéntanos qué <i>quieres automatizar</i>.</h2>
+      <p style="margin-left:auto;margin-right:auto">Así preparamos la llamada con antelación. Te escribiremos para acordar el día y la hora.</p>
     </div>
 
     <form class="formulario" action="https://formsubmit.co/admin@italicaia.com" method="POST">
@@ -932,9 +789,9 @@
       </div>
 
       <div class="campo">
-        <label for="que">¿Qué os gustaría automatizar?</label>
+        <label for="que">¿Qué te gustaría automatizar?</label>
         <textarea id="que" name="Qué quiere automatizar"
-          placeholder="No hace falta que lo tengáis definido. Con un par de frases sobre qué os ocupa más tiempo es suficiente."></textarea>
+          placeholder="No es necesario que esté definido. Es suficiente con un par de frases sobre las tareas que más tiempo consumen."></textarea>
       </div>
 
       <label class="rgpd">
@@ -979,5 +836,27 @@
 })();
 </script>
 
+<script>
+  /* casos prácticos: en ordenador se elige uno; en el móvil, tocar el abierto lo cierra */
+  (function(){
+    var botones=[].slice.call(document.querySelectorAll('.caso-btn'));
+    function pon(b,si){
+      b.classList.toggle('caso-on',si);b.setAttribute('aria-expanded',si?'true':'false');
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('caso-on',si);
+    }
+    botones.forEach(function(b){
+      b.addEventListener('click',function(){
+        var movil=window.matchMedia('(max-width:820px)').matches,abierto=b.classList.contains('caso-on');
+        if(abierto&&!movil)return;
+        botones.forEach(function(x){pon(x,x===b&&!abierto);});
+        if(movil&&!abierto)b.scrollIntoView({block:'nearest'});
+      });
+    });
+    /* si en el móvil se cerraron todos y la ventana pasa a ser ancha, se vuelve a enseñar el primero */
+    window.addEventListener('resize',function(){
+      if(!window.matchMedia('(max-width:820px)').matches&&!document.querySelector('.caso-btn.caso-on'))pon(botones[0],true);
+    });
+  })();
+</script>
 </body>
 </html>
